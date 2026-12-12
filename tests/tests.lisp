@@ -253,6 +253,11 @@
     (check-equal 11 (visible-length canceled-osc))
     (check-equal "ab" (strip-ansi charset))
     (check-equal "ab" (strip-ansi c1-csi))
+    (dolist (prefix (list (escape-sequence "[31") (format nil "~c31" (code-char #x9b))))
+      (let ((text (concatenate 'string "a" prefix (escape-sequence "[0m") "b")))
+        (check-equal (1+ (length prefix)) (ansi-control-end text 1))
+        (check-equal "ab" (strip-ansi text))
+        (check-equal 2 (visible-length text))))
     (check-equal "ok" (strip-ansi (format nil "ok~c[31" escape)))
     (check-equal 2
                  (visible-length

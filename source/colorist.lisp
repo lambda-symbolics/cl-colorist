@@ -479,6 +479,8 @@ unchanged when styling is disabled or STYLE has no effective attributes."
   "Return the index after a CSI body in STRING beginning at START."
   (loop for index from start below (length string)
         for code = (char-code (char string index))
+        when (= code #x1b)
+          return index
         when (member code '(#x18 #x1a))
           return (1+ index)
         when (<= #x40 code #x7e)
