@@ -208,8 +208,9 @@ FALLBACK may be a basic color name or the result of BASIC-COLOR."
   "Return the basic color name closest to an sRGB triple."
   (loop with best-name = :white
         with best-distance = nil
+        with triple = (list red green blue)
         for (name . other-triple) in +basic-color-values+
-        for distance = (colorist--distance (list red green blue) other-triple)
+        for distance = (colorist--distance triple other-triple)
         when (or (null best-distance) (< distance best-distance))
           do (setf best-name name
                    best-distance distance)

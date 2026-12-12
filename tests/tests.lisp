@@ -82,6 +82,10 @@
 
 (defun test-rgb-colors ()
   "Check 24-bit colors, derived and explicit fallbacks, and hex parsing."
+  (loop for (name . channels) in colorist::+basic-color-values+
+        do (check-equal name (color-fallback (apply #'rgb-color channels))))
+  (check-equal :red (color-fallback (rgb-color 230 0 0)))
+  (check-equal :bright-red (color-fallback (rgb-color 231 0 0)))
   (let ((yellow (hex-color "#fce04d"))
         (blue   (hex-color "193cb8")))
     (check-equal :rgb (color-kind yellow))
