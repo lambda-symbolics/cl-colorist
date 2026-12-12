@@ -14,6 +14,9 @@ tests=0
 case " $* " in
   *" --fix "*) ;;
   *)
+    NO_COLOR=1 TERM=xterm-256color sbcl --noinform --no-sysinit --no-userinit \
+      --non-interactive --load source/package.lisp --load source/colorist.lisp \
+      --eval '(assert (eq :none (colorist:terminal-color-level)))' || tests=$?
     sbcl --noinform --non-interactive \
       --load "$root/.qlot/setup.lisp" \
       --eval '(require :asdf)' \

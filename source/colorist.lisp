@@ -17,8 +17,10 @@
   (let* ((package (or (find-package '#:uiop/os)
                       (find-package '#:uiop)))
          (symbol  (and package (find-symbol "GETENV" package))))
-    (when (and symbol (fboundp symbol))
-      (funcall symbol name))))
+    (if (and symbol (fboundp symbol))
+        (funcall symbol name)
+        #+sbcl (sb-ext:posix-getenv name)
+        #-sbcl nil)))
 
 (defun colorist--contains-p (needle haystack)
   "Return true when HAYSTACK contains NEEDLE, case insensitive."

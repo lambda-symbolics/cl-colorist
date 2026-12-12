@@ -72,6 +72,9 @@ The 16 basic names are:
 - true-color =COLORTERM= values (=truecolor=, =24bit=)
 - =TERM=*-256color= and 256-color =COLORTERM= values
 
+Automatic detection uses UIOP or SBCL's native environment reader. For
+standalone use on other Lisps without UIOP, supply =:getenv= to
+=colorist:terminal-color-level= and bind =colorist:*color-level*= to its result.
 Bind =colorist:*color-level*= to override detection for a dynamic scope:
 
 #+begin_src lisp
